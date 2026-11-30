@@ -53,6 +53,14 @@ data/labeling/ls_data/
 Thumbs.db
 desktop.ini
 
+# Proteus CAD workspace & temporary files
+*.workspace
+*.pdsprj.*.workspace
+
+# Raw photos & demo dumps
+picture demo/
+output/dashboard_logs/
+
 # Environment variables & secrets
 .env
 .env.*

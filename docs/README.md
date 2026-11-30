@@ -12,3 +12,8 @@ Thư mục lưu trữ toàn bộ tài liệu kỹ thuật của dự án:
 - `labeling_guideline.md`: Hướng dẫn cài đặt Label Studio, quy tắc gán nhãn và quy trình xuất nhãn YOLO (S02-C2).
 - `../notebooks/S02_C3_yolov8n_sku110k_colab.ipynb`: Notebook Google Colab huấn luyện thử nghiệm `YOLOv8n` trên tập con `SKU-110K` tích hợp `fusion.metrics` (S02-C3).
 - `experiment_protocol.md`: Kịch bản thử nghiệm đánh giá độ chính xác trong các điều kiện (chiếu sáng yếu, che khuất một phần, đặt nhầm sản phẩm).
+- `hardware/BOM_v1_Smart_Shelf_Components.xlsx`: Bảng dự toán linh kiện phần cứng BOM v1.
+- `related_work_draft.md`: Bản nháp 1 trang tổng quan tài liệu nghiên cứu (S02-W1).
+- `slides_M0_meeting.md`: Slide 5 trang báo cáo định hướng nghiên cứu cho buổi họp M0 (S02-W2).
+- `weight_error_sources_note.md`: Ghi chú 1 trang phân tích 6 nguồn sai số cân Load Cell + HX711 và ma trận giải pháp (S03-R3).
+- `sprint03_hardware_calibration_protocol.md`: Quy trình lắp kệ, hiệu chuẩn NVS, đo Linearity & Repeatability (S03-H1/H2/H3).

@@ -1,0 +1,7 @@
+level_id,reference_g,measured_g,direction,notes
+0,0.0,0.0,up,Empty shelf baseline
+1,200.0,199.5,up,Example reference load - replace with real measurement
+2,355.0,354.2,up,1x 330ml beverage can
+3,710.0,711.8,up,2x 330ml beverage cans
+4,1065.0,1063.5,up,3x 330ml beverage cans
+5,1500.0,1504.0,up,1.5L water bottle
