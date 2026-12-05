@@ -17,3 +17,5 @@ Thư mục lưu trữ toàn bộ tài liệu kỹ thuật của dự án:
 - `slides_M0_meeting.md`: Slide 5 trang báo cáo định hướng nghiên cứu cho buổi họp M0 (S02-W2).
 - `weight_error_sources_note.md`: Ghi chú 1 trang phân tích 6 nguồn sai số cân Load Cell + HX711 và ma trận giải pháp (S03-R3).
 - `sprint03_hardware_calibration_protocol.md`: Quy trình lắp kệ, hiệu chuẩn NVS, đo Linearity & Repeatability (S03-H1/H2/H3).
+- `cusum_and_event_sampling_note.md`: Ghi chú lý thuyết CUSUM, Event-Based Sampling, Debounce và Hysteresis (S04-R1/R2).
+- `../thesis/manuscript/chapter3_weight_filter_and_state_machine_draft.md`: Bản nháp Methodology mô tả bộ lọc hai tầng và State Machine 4 pha (S04-W1).

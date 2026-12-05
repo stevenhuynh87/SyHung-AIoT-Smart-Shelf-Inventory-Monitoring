@@ -1,0 +1,6 @@
+sku,sample_count,meets_min_30,mu_w_g,sigma_w_g,cv_percent,min_g,max_g,ci95_half_width_g
+aquafina_500ml,35,True,522.16,1.623,0.311,518.3,525.29,0.538
+coca_cola_330ml,35,True,355.08,1.496,0.421,351.49,358.85,0.495
+omachi_cup_noodle,35,True,82.01,1.164,1.419,80.1,85.21,0.385
+oreo_pack_120g,35,True,131.66,1.396,1.061,128.8,135.19,0.463
+vinamilk_180ml,35,True,197.65,1.047,0.529,195.64,199.82,0.347

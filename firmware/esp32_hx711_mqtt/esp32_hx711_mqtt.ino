@@ -1,5 +1,5 @@
 /**
- * ESP32 + HX711 Smart Shelf Weight Node Firmware (BOM v1 / Sprint 03-04 Ready)
+ * ESP32 + HX711 Smart Shelf Weight Node Firmware v1 (Sprint 03-04 Ready)
  * Project: Disagreement-Aware Vision and Weight Sensor Fusion for AIoT Smart Shelf Inventory Monitoring
  *
  * Features:
@@ -7,7 +7,9 @@
  *  - Persistent NVS Storage via `Preferences.h`: automatically saves/restores
  *    `calibrationFactor` and `tareOffset` across power cycles (`S03-C1`)
  *  - 5-sample Median Filter + 5-sample Moving Average Filter (`S03-C2`)
- *  - Settling State Machine (rolling standard deviation `std_grams` & `is_settled`)
+ *  - 4-Phase Finite State Machine: `IDLE -> DISTURBED -> SETTLING -> STABLE`
+ *    with Hysteresis, 2.0s time-based Debounce (1.5-3.0s spec), and Two-Sided
+ *    CUSUM + Fixed-Threshold event detection (`PICKUP` / `RESTOCK`) (`S04-C1/C2`)
  *  - Interactive Serial Calibration & Stream Mode Control:
  *      `t`     -> Tare scale to 0.0g and persist `tareOffset` to NVS
  *      `c 350` -> Calibrate against known reference mass (e.g., 350g) & save to NVS
@@ -49,14 +51,36 @@ const int PIN_HX711_SCK   = 4;
 const char* NVS_NAMESPACE            = "smart_shelf";
 const float DEFAULT_CALIBRATION_FACT = 420.5f; // Default for 5kg load cell; refine via `c 350`
 
-// Filtering & Event-Trigger Hyperparameters
+// Filtering, State Machine & Event-Trigger Hyperparameters (`S04-C1/C2`)
 const int   MEDIAN_WIN              = 5;
 const int   MEAN_WIN                = 5;
 const float SETTLE_STD_THRESHOLD_G  = 5.0f;
-const int   MIN_SETTLED_SAMPLES     = 3;
+const float DISTURB_DELTA_G         = 20.0f;  // Hysteresis high threshold
+const float HYSTERESIS_QUIET_G      = 8.0f;   // Hysteresis low threshold
+const float MIN_EVENT_DELTA_G       = 30.0f;  // Minimum settled delta to emit PICKUP/RESTOCK
+const float CUSUM_SLACK_K_G         = 8.0f;   // CUSUM allowance parameter k
+const float CUSUM_THRESHOLD_H_G     = 35.0f;  // CUSUM decision boundary h
+const unsigned long SETTLE_TIME_MS        = 2000; // Time-based debounce (1.5s - 3.0s)
 const float EVENT_DELTA_THRESHOLD_G = 25.0f;
 const unsigned long SAMPLE_INTERVAL_MS    = 150;
 const unsigned long HEARTBEAT_INTERVAL_MS = 5000;
+
+enum ScaleState {
+  STATE_IDLE = 0,
+  STATE_DISTURBED = 1,
+  STATE_SETTLING = 2,
+  STATE_STABLE = 3
+};
+
+const char* stateToString(ScaleState s) {
+  switch (s) {
+    case STATE_IDLE:      return "IDLE";
+    case STATE_DISTURBED: return "DISTURBED";
+    case STATE_SETTLING:  return "SETTLING";
+    case STATE_STABLE:    return "STABLE";
+    default:              return "IDLE";
+  }
+}
 
 // ---------------------- GLOBAL STATE ----------------------
 HX711 scale;
@@ -73,7 +97,15 @@ float medBuf[MEAN_WIN]   = {0};
 int   rawIdx = 0;
 int   medIdx = 0;
 int   sampleCount = 0;
-int   settledStreak = 0;
+
+// Sprint 04 FSM & Two-Sided CUSUM state
+ScaleState    scaleState         = STATE_IDLE;
+bool          fsmInitialized     = false;
+float         baselineGrams      = 0.0f;
+float         prevFilteredGrams  = 0.0f;
+float         cusumPos           = 0.0f;
+float         cusumNeg           = 0.0f;
+unsigned long settlingStartMs    = 0;
 
 float lastPublishedGrams = -9999.0f;
 bool  lastPublishedSettled = false;
@@ -297,38 +329,94 @@ void loop() {
   float stdGrams      = 0.0f;
   computeMeanAndStd(medBuf, activeMeanCount, filteredGrams, stdGrams);
 
-  // Stage 3: Settling State Machine
-  if (activeMeanCount >= 2 && stdGrams <= SETTLE_STD_THRESHOLD_G) {
-    settledStreak++;
-  } else {
-    settledStreak = 0;
+  // Stage 3: Two-Sided CUSUM & 4-Phase State Machine (`S04-C1/C2`)
+  if (!fsmInitialized && activeMeanCount >= 1) {
+    baselineGrams     = filteredGrams;
+    prevFilteredGrams = filteredGrams;
+    cusumPos          = 0.0f;
+    cusumNeg          = 0.0f;
+    fsmInitialized    = true;
   }
-  bool isSettled = (settledStreak >= MIN_SETTLED_SAMPLES);
+
+  float diffFromBase = filteredGrams - baselineGrams;
+  cusumPos = fmaxf(0.0f, cusumPos + diffFromBase - CUSUM_SLACK_K_G);
+  cusumNeg = fmaxf(0.0f, cusumNeg - diffFromBase - CUSUM_SLACK_K_G);
+  bool cusumTriggered = (cusumPos >= CUSUM_THRESHOLD_H_G) || (cusumNeg >= CUSUM_THRESHOLD_H_G);
+
+  float stepDelta = fabsf(filteredGrams - prevFilteredGrams);
+  bool disturbed = (stdGrams > SETTLE_STD_THRESHOLD_G) || (stepDelta >= DISTURB_DELTA_G) || cusumTriggered;
+  bool quiet     = (stdGrams <= SETTLE_STD_THRESHOLD_G) && (stepDelta <= HYSTERESIS_QUIET_G);
+
+  const char* emittedEvent = "NONE";
+  float emittedDelta = 0.0f;
+
+  if (scaleState == STATE_IDLE) {
+    if (disturbed) {
+      scaleState = STATE_DISTURBED;
+      settlingStartMs = 0;
+    }
+  } else if (scaleState == STATE_DISTURBED) {
+    if (quiet) {
+      scaleState = STATE_SETTLING;
+      settlingStartMs = now;
+    }
+  } else if (scaleState == STATE_SETTLING) {
+    if (!quiet) {
+      scaleState = STATE_DISTURBED;
+      settlingStartMs = 0;
+    } else if (settlingStartMs > 0 && (now - settlingStartMs) >= SETTLE_TIME_MS) {
+      scaleState = STATE_STABLE;
+      float netDelta = filteredGrams - baselineGrams;
+      if (fabsf(netDelta) >= MIN_EVENT_DELTA_G) {
+        emittedEvent = (netDelta > 0.0f) ? "RESTOCK" : "PICKUP";
+        emittedDelta = netDelta;
+      }
+      baselineGrams = filteredGrams;
+      cusumPos = 0.0f;
+      cusumNeg = 0.0f;
+      settlingStartMs = 0;
+    }
+  } else if (scaleState == STATE_STABLE) {
+    if (disturbed) {
+      scaleState = STATE_DISTURBED;
+      settlingStartMs = 0;
+    } else {
+      scaleState = STATE_IDLE;
+    }
+  }
+
+  prevFilteredGrams = filteredGrams;
+  bool isSettled = (scaleState == STATE_IDLE || scaleState == STATE_STABLE);
 
   // Continuous CSV stream when CSV mode is active (`S03-C2` & `S03-C3`)
   if (serialCsvMode) {
-    Serial.printf("%lu,%.2f,%.2f,%.3f,%d,%d\n",
+    Serial.printf("%lu,%.2f,%.2f,%.3f,%d,%d,%s,%s\n",
                   now, rawGrams, filteredGrams, stdGrams,
-                  isSettled ? 1 : 0, sensorOnline ? 1 : 0);
+                  isSettled ? 1 : 0, sensorOnline ? 1 : 0,
+                  stateToString(scaleState), emittedEvent);
   }
 
   // Event-driven + Heartbeat JSON publish trigger
+  bool eventEmitted = (strcmp(emittedEvent, "NONE") != 0);
   bool weightChanged = fabs(filteredGrams - lastPublishedGrams) >= EVENT_DELTA_THRESHOLD_G;
   bool settledTransition = (isSettled != lastPublishedSettled);
   bool heartbeatDue = (now - lastPublishTimeMs) >= HEARTBEAT_INTERVAL_MS;
 
-  if (weightChanged || settledTransition || heartbeatDue) {
-    char payload[256];
+  if (eventEmitted || weightChanged || settledTransition || heartbeatDue) {
+    char payload[320];
     snprintf(
       payload,
       sizeof(payload),
-      "{\"shelf_id\":\"%s\",\"raw_grams\":%.2f,\"filtered_grams\":%.2f,\"std_grams\":%.3f,\"is_settled\":%s,\"sensor_online\":%s}",
+      "{\"shelf_id\":\"%s\",\"raw_grams\":%.2f,\"filtered_grams\":%.2f,\"std_grams\":%.3f,\"is_settled\":%s,\"sensor_online\":%s,\"state\":\"%s\",\"event\":\"%s\",\"delta_grams\":%.2f}",
       SHELF_ID,
       rawGrams,
       filteredGrams,
       stdGrams,
       isSettled ? "true" : "false",
-      sensorOnline ? "true" : "false"
+      sensorOnline ? "true" : "false",
+      stateToString(scaleState),
+      emittedEvent,
+      emittedDelta
     );
 
     if (!serialCsvMode) {

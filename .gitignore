@@ -56,6 +56,7 @@ desktop.ini
 # Proteus CAD workspace & temporary files
 *.workspace
 *.pdsprj.*.workspace
+firmware/Project Backups/
 
 # Raw photos & demo dumps
 picture demo/
