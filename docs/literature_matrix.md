@@ -2,7 +2,7 @@
 
 > **Dự án**: Disagreement-Aware Vision and Weight Sensor Fusion for AIoT Smart Shelf Inventory Monitoring  
 > **Cập nhật lần cuối**: 2026-10-21  
-> **Tài liệu tham khảo Zotero**: [`docs/literature/smart_shelf_library.bib`](file:///c:/Users/ADMIN/Documents/Disagreement-Aware%20Vision%20and%20Weight%20Sensor%20Fusion%20for%20AIoT%20Smart%20Shelf%20Inventory%20Monitoring/docs/literature/smart_shelf_library.bib) | [`docs/literature/smart_shelf_library.ris`](file:///c:/Users/ADMIN/Documents/Disagreement-Aware%20Vision%20and%20Weight%20Sensor%20Fusion%20for%20AIoT%20Smart%20Shelf%20Inventory%20Monitoring/docs/literature/smart_shelf_library.ris)
+> **Tài liệu tham khảo Zotero**: [`docs/literature/smart_shelf_library.bib`](literature/smart_shelf_library.bib) | [`docs/literature/smart_shelf_library.ris`](literature/smart_shelf_library.ris)
 
 ---
 
@@ -58,8 +58,8 @@ Trong thực tế vận hành kệ hàng thông minh AIoT, hai cảm biến thư
 
 Toàn bộ 10 bài báo khoa học chuẩn IEEE/ACM/MDPI/Frontiers đã được biên soạn đầy đủ metadata, DOI, Abstract và đường link trực tiếp đến các file PDF sẵn có trong máy tính của bạn tại:
 
-- **File BibTeX**: [`docs/literature/smart_shelf_library.bib`](file:///c:/Users/ADMIN/Documents/Disagreement-Aware%20Vision%20and%20Weight%20Sensor%20Fusion%20for%20AIoT%20Smart%20Shelf%20Inventory%20Monitoring/docs/literature/smart_shelf_library.bib)
-- **File RIS**: [`docs/literature/smart_shelf_library.ris`](file:///c:/Users/ADMIN/Documents/Disagreement-Aware%20Vision%20and%20Weight%20Sensor%20Fusion%20for%20AIoT%20Smart%20Shelf%20Inventory%20Monitoring/docs/literature/smart_shelf_library.ris)
+- **File BibTeX**: [`docs/literature/smart_shelf_library.bib`](literature/smart_shelf_library.bib)
+- **File RIS**: [`docs/literature/smart_shelf_library.ris`](literature/smart_shelf_library.ris)
 
 ### Các bước nhập vào Zotero (1-Click)
 

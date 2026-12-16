@@ -11,12 +11,12 @@
 ## Phần 1: Chuẩn Bị & Lắp Ráp Cơ Khí (`S03-H1`)
 
 1. **Lắp đặt Loadcell lên khung kệ:**
-   - Gắn thanh Loadcell 5 kg theo nguyên tắc đòn bẩy công-xôn (*cantilever*): một đầu bắt vít cố định vào thanh khung dưới (có đệm cao su hoặc long đen chêm tạo khe hở $3\text{–}5\,\text{mm}$), đầu còn lại bắt lên tấm mica mặt kệ đặt hàng.
+   - Gắn thanh Loadcell 5 kg theo nguyên tắc đòn bẩy công-xôn (*cantilever*): một đầu bắt vít cố định vào thanh khung dưới (có đệm cao su hoặc long đen chêm tạo khe hở 3–5 mm), đầu còn lại bắt lên tấm mica mặt kệ đặt hàng.
    - Kiểm tra **chiều mũi tên trên thân Loadcell** hướng xuống dưới theo chiều trọng lực.
-   - Đảm bảo xung quanh tấm mica của mỗi ngăn (`slot_01`, `slot_02`, `slot_03`) có **khe hở tự do tối thiểu $1.5\text{–}2.0\,\text{mm}$**, không cạ vào thành vách khi ấn nhẹ bằng tay.
+   - Đảm bảo xung quanh tấm mica của mỗi ngăn (`slot_01`, `slot_02`, `slot_03`) có **khe hở tự do tối thiểu 1.5–2.0 mm**, không cạ vào thành vách khi ấn nhẹ bằng tay.
 2. **Đấu nối mạch điện & Nạp Firmware:**
    - Nối dây theo sơ đồ Proteus đã thiết kế: `DOUT -> GPIO 16`, `SCK -> GPIO 4`, `VCC -> 3.3V`, `GND -> GND`, `RATE -> GND` (10 SPS).
-   - Mở Arduino IDE / PlatformIO, nạp file [`firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino`](file:///c:/Users/ADMIN/Documents/Disagreement-Aware%20Vision%20and%20Weight%20Sensor%20Fusion%20for%20AIoT%20Smart%20Shelf%20Inventory%20Monitoring/firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino) (cài sẵn thư viện `HX711`, `PubSubClient`; `Preferences.h` có sẵn trong ESP32 Core).
+   - Mở Arduino IDE / PlatformIO, nạp file [`firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino`](../firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino) (cài sẵn thư viện `HX711`, `PubSubClient`; `Preferences.h` có sẵn trong ESP32 Core).
 3. **Hiệu chuẩn ban đầu & Lưu vào NVS Flash (`S03-C1`):**
    - Mở Serial Monitor tốc độ **115200 baud**.
    - Để mặt kệ hoàn toàn trống $\rightarrow$ gõ **`t`** rồi Enter để trừ bì về $0.0\,\text{g}$ (tự động lưu `tareOffset` vào NVS).
@@ -55,7 +55,7 @@ Chuẩn bị 5–6 mức tải tham chiếu (có thể ghép từ các lon nư�
 * **Mức 4:** $\approx 1065\,\text{g}$ (3 lon nước)
 * **Mức 5:** $\approx 1500\,\text{g}$ (1 chai nước 1.5 L)
 
-**Cách đo:** Đặt từng mức lên tâm kệ, đợi đèn/cờ `is_settled = true` khoảng 3 giây, ghi lại giá trị `filtered_grams` vào file [`data/calibration/linearity_template.csv`](file:///c:/Users/ADMIN/Documents/Disagreement-Aware%20Vision%20and%20Weight%20Sensor%20Fusion%20for%20AIoT%20Smart%20Shelf%20Inventory%20Monitoring/data/calibration/linearity_template.csv). Khuyến khích đo cả chiều **tăng tải** và **giảm tải** để quan sát hiện tượng Hysteresis.
+**Cách đo:** Đặt từng mức lên tâm kệ, đợi đèn/cờ `is_settled = true` khoảng 3 giây, ghi lại giá trị `filtered_grams` vào file [`data/calibration/linearity_template.csv`](../data/calibration/linearity_template.csv). Khuyến khích đo cả chiều **tăng tải** và **giảm tải** để quan sát hiện tượng Hysteresis.
 
 ---
 
@@ -63,7 +63,7 @@ Chuẩn bị 5–6 mức tải tham chiếu (có thể ghép từ các lon nư�
 
 1. Chọn 1 vật chuẩn đại diện (khuyên dùng: **1 lon nước ngọt 330 ml, khối lượng chuẩn $355.0\,\text{g}$**).
 2. Thực hiện chu trình **30 lần liên tiếp**:
-   - Đặt lon lên kệ (thay đổi nhẹ vị trí quanh tâm đĩa cân) $\rightarrow$ đợi `is_settled = true` $\rightarrow$ ghi giá trị `filtered_grams` vào [`data/calibration/repeatability_template.csv`](file:///c:/Users/ADMIN/Documents/Disagreement-Aware%20Vision%20and%20Weight%20Sensor%20Fusion%20for%20AIoT%20Smart%20Shelf%20Inventory%20Monitoring/data/calibration/repeatability_template.csv).
+   - Đặt lon lên kệ (thay đổi nhẹ vị trí quanh tâm đĩa cân) $\rightarrow$ đợi `is_settled = true` $\rightarrow$ ghi giá trị `filtered_grams` vào [`data/calibration/repeatability_template.csv`](../data/calibration/repeatability_template.csv).
    - Nhấc lon ra khỏi kệ, đợi cân về $\approx 0\,\text{g}$ ổn định $2\,\text{s}$ trước khi đặt lần tiếp theo.
 
 ---

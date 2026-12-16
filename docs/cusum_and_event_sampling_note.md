@@ -2,7 +2,7 @@
 
 > **Mã tài liệu:** `S04-R1` & `S04-R2` (Sprint 04 — Reading & Technical Synthesis)  
 > **Dự án:** Disagreement-Aware Vision and Weight Sensor Fusion for AIoT Smart Shelf Inventory Monitoring  
-> **Tham chiếu mã nguồn:** [`fusion/weight_state_machine.py`](file:///c:/Users/ADMIN/Documents/Disagreement-Aware%20Vision%20and%20Weight%20Sensor%20Fusion%20for%20AIoT%20Smart%20Shelf%20Inventory%20Monitoring/fusion/weight_state_machine.py), [`firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino`](file:///c:/Users/ADMIN/Documents/Disagreement-Aware%20Vision%20and%20Weight%20Sensor%20Fusion%20for%20AIoT%20Smart%20Shelf%20Inventory%20Monitoring/firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino)
+> **Tham chiếu mã nguồn:** [`fusion/weight_state_machine.py`](../fusion/weight_state_machine.py), [`firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino`](../firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino)
 
 ---
 
@@ -11,7 +11,7 @@
 ### 1.1. Hạn chế của ngưỡng cố định (Fixed-Threshold $\Delta W$)
 Phương pháp đơn giản nhất là so sánh $|W_t - W_{t-1}| \ge \theta$ (hoặc $|W_t - \mu_0| \ge \theta$). Tuy nhiên:
 * Nếu đặt $\theta$ **quá nhỏ**: dễ báo động giả (false alarm) khi có nhiễu rung hoặc trôi điểm không (zero drift).
-* Nếu đặt $\theta$ **quá lớn**: dễ bỏ sót các sản phẩm nhẹ (gói snack $35\text{–}80\text{g}$) hoặc các thay đổi diễn ra từ từ qua nhiều mẫu liên tiếp do bộ lọc làm mượt (moving average).
+* Nếu đặt $\theta$ **quá lớn**: dễ bỏ sót các sản phẩm nhẹ (gói snack 35–80 g) hoặc các thay đổi diễn ra từ từ qua nhiều mẫu liên tiếp do bộ lọc làm mượt (moving average).
 
 ### 1.2. Thuật toán Two-Sided CUSUM (Cumulative Sum)
 Để khắc phục nhược điểm trên, ta sử dụng kiểm định **CUSUM hai phía** tích lũy các độ lệch nhỏ liên tiếp so với đường nền $\mu_0$:
@@ -51,6 +51,6 @@ Nếu chỉ dùng 1 ngưỡng duy nhất $T$ để phân biệt "đang rung" và
 * **Ngưỡng thoát về vùng yên ($T_{\text{low}}$ = `8.0 g`):** Khi đang ở `DISTURBED`, phải đợi bước nhảy hạ xuống dưới $8\text{ g}$ và $\sigma \le 5\text{ g}$ mới được phép sang `SETTLING`. Khoảng cách $20 - 8 = 12\text{ g}$ tạo vùng trễ bảo vệ hoàn toàn khỏi hiện tượng nhấp nháy trạng thái.
 
 ### 3.2. Debounce theo thời gian (Time-Based Debounce)
-Khi người dùng đặt chai nước lên kệ, lò xo cơ học và thanh nhôm load cell bị dao động tắt dần trong khoảng $0.5\text{–}1.5\text{ s}$. Nếu chốt số lượng ngay tại giây đầu tiên có thể đọc sai do lực quán tính hoặc tay khách hàng còn tì nhẹ lên khay.
-* **Cơ chế:** Trạng thái `SETTLING` yêu cầu tín hiệu giữ vững độ ổn định ($\sigma \le 5\text{ g}$ và bước nhảy $\le 8\text{ g}$) **liên tục trong $T_{\text{settle}} = 2.0\text{ s}$** (nằm giữa dải thiết kế $1.5\text{–}3.0\text{ s}$).
-* Nếu trong $2.0\text{ s}$ đó xuất hiện bất kỳ rung chấn nào vượt ngưỡng, bộ đếm thời gian bị **reset về 0** và quay lại `DISTURBED`. Chỉ khi vượt qua trọn vẹn $2.0\text{ s}$, máy mới sang `STABLE` và phát hành sự kiện `PICKUP` / `RESTOCK`.
+Khi người dùng đặt chai nước lên kệ, lò xo cơ học và thanh nhôm load cell bị dao động tắt dần trong khoảng 0.5–1.5 s. Nếu chốt số lượng ngay tại giây đầu tiên có thể đọc sai do lực quán tính hoặc tay khách hàng còn tì nhẹ lên khay.
+* **Cơ chế:** Trạng thái `SETTLING` yêu cầu tín hiệu giữ vững độ ổn định ($\sigma \le 5\text{ g}$ và bước nhảy $\le 8\text{ g}$) **liên tục trong $T_{\text{settle}} = 2.0\text{ s}$** (nằm giữa dải thiết kế 1.5–3.0 s).
+* Nếu trong 2.0 s đó xuất hiện bất kỳ rung chấn nào vượt ngưỡng, bộ đếm thời gian bị **reset về 0** và quay lại `DISTURBED`. Chỉ khi vượt qua trọn vẹn 2.0 s, máy mới sang `STABLE` và phát hành sự kiện `PICKUP` / `RESTOCK`.

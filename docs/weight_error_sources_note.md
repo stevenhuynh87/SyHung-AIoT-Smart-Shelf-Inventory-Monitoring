@@ -2,7 +2,7 @@
 
 > **Mã tài liệu:** `S03-R3` (Sprint 03 — Reading & Technical Synthesis)  
 > **Đề tài:** Disagreement-Aware Vision and Weight Sensor Fusion for AIoT Smart Shelf Inventory Monitoring  
-> **Đối chiếu thiết kế:** [`firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino`](file:///c:/Users/ADMIN/Documents/Disagreement-Aware%20Vision%20and%20Weight%20Sensor%20Fusion%20for%20AIoT%20Smart%20Shelf%20Inventory%20Monitoring/firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino) | [`fusion/weight_estimator.py`](file:///c:/Users/ADMIN/Documents/Disagreement-Aware%20Vision%20and%20Weight%20Sensor%20Fusion%20for%20AIoT%20Smart%20Shelf%20Inventory%20Monitoring/fusion/weight_estimator.py)
+> **Đối chiếu thiết kế:** [`firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino`](../firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino) | [`fusion/weight_estimator.py`](../fusion/weight_estimator.py)
 
 ---
 
@@ -20,7 +20,7 @@ Tài liệu này tổng hợp 6 nguồn sai số vật lý và điện tử ph�
 
 ### 2.2. Độ Trễ Đàn Hồi (*Hysteresis*)
 * **Bản chất vật lý:** Đường cong điện áp ngõ ra khi **tăng tải** (đặt hàng lên kệ) và khi **giảm tải** (khách lấy hàng khỏi kệ) không trùng khít hoàn toàn do ma sát nội phân tử của kim loại và lớp keo dán strain gauge.
-* **Ảnh hưởng:** Cùng một khối lượng thực tế 700 g, phép đo khi vừa chất thêm hàng và khi vừa rút bớt hàng có thể lệch nhau $\pm 1\text{–}3\text{ g}$. Cần kiểm chứng trong bài đo Linearity 5–6 mức tăng và giảm tải (`S03-H2`).
+* **Ảnh hưởng:** Cùng một khối lượng thực tế 700 g, phép đo khi vừa chất thêm hàng và khi vừa rút bớt hàng có thể lệch nhau ±1–3 g. Cần kiểm chứng trong bài đo Linearity 5–6 mức tăng và giảm tải (`S03-H2`).
 
 ### 2.3. Trôi Nhiệt & Trôi Điểm Không (*Thermal Drift & Tare Drift*)
 * **Bản chất vật lý:** Nhiệt độ môi trường cửa hàng thay đổi (điều hòa bật/tắt, nhiệt tỏa ra từ đèn LED chiếu sáng kệ) làm thay đổi điện trở danh định của 4 nhánh cầu Wheatstone và điện áp tham chiếu của HX711.
@@ -37,7 +37,7 @@ Tài liệu này tổng hợp 6 nguồn sai số vật lý và điện tử ph�
 * **Yêu cầu lắp đặt:** Mặt bàn cân phải được gắn công-xôn (*cantilever*) trên 2 đệm chêm cứng (*spacers*), đảm bảo khe hở xung quanh tối thiểu **1.5–2.0 mm** và kiểm tra tự do chuyển động trước khi hiệu chuẩn (`S03-H1`).
 
 ### 2.6. Ngoại Lực Tạm Thời & Rung Chấn (*Hand-Leaning Spikes & Vibration*)
-* **Bản chất vận hành:** Khách hàng tỳ tay lên mép kệ khi với lấy hàng tầng trên, hoặc bước chân/xe đẩy đi qua gây rung động đột biến hàng trăm đến hàng nghìn gram trong $0.3\text{–}1.5\text{ s}$.
+* **Bản chất vận hành:** Khách hàng tỳ tay lên mép kệ khi với lấy hàng tầng trên, hoặc bước chân/xe đẩy đi qua gây rung động đột biến hàng trăm đến hàng nghìn gram trong 0.3–1.5 s.
 * **Ảnh hưởng:** Bộ cân thuần túy (*Weight-only*) sẽ hiểu nhầm là vừa có thêm hàng hóa hoặc biến động tồn kho ảo.
 
 ---
@@ -49,7 +49,7 @@ Tài liệu này tổng hợp 6 nguồn sai số vật lý và điện tử ph�
 | **Creep & Hysteresis** | Chọn load cell nhôm chuẩn 5 kg (dải làm việc tối ưu 10%–70% FS); dùng đệm cao su giảm chấn dưới chân kệ. | Giới hạn dung sai làm tròn số nguyên trong `fusion/weight_estimator.py`; đo kiểm tra Linearity $\le 1\%$ FS (`S03-H2`). |
 | **Thermal / Zero Drift** | Dùng tụ lọc nguồn $100\,\mu\text{F} + 0.1\,\mu\text{F}$ sát chân `VCC`/`AVDD` của HX711; cấp 3.3V ổn định. | Lưu `calibrationFactor` và `tareOffset` vào **NVS Flash** (`Preferences.h`) trên ESP32; lệnh Serial `t` hiệu chuẩn lại điểm 0. |
 | **Nhiễu ADC & Nguồn AC** | Nối chân `RATE` (Pin 15) của HX711 xuống `GND` để chạy cố định ở **10 SPS**; dùng dây bọc chống nhiễu. | Tầng lọc kép trong firmware: **Median Filter (cửa sổ 5)** triệt xung gai EMI + **Moving Average (cửa sổ 5)** làm mượt nhiễu Gaussian. |
-| **Kẹt cơ khí / Cross-talk** | Giữ khe hở độc lập $1.5\text{–}2\text{ mm}$ quanh mỗi tấm mica đặt hàng của 3 slot. | Kiểm tra độ lặp lại 30 lần (`S03-H3`) ở nhiều vị trí đặt lệch tâm trên mặt đĩa cân. |
+| **Kẹt cơ khí / Cross-talk** | Giữ khe hở độc lập 1.5–2 mm quanh mỗi tấm mica đặt hàng của 3 slot. | Kiểm tra độ lặp lại 30 lần (`S03-H3`) ở nhiều vị trí đặt lệch tâm trên mặt đĩa cân. |
 | **Tỳ tay / Va chạm mạnh** | Gắn gờ chắn nhỏ phía trước kệ hạn chế tỳ tay trực tiếp lên đĩa cân. | Firmware tính độ lệch chuẩn trượt `std_grams` và cờ `is_settled`; khi bất đồng kéo dài, **Disagreement-Aware Engine** tự động ủy quyền tin cậy cho Camera (`Vision-Dominant`). |
 
 ---
