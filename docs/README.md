@@ -18,4 +18,7 @@ Thư mục lưu trữ toàn bộ tài liệu kỹ thuật của dự án:
 - `weight_error_sources_note.md`: Ghi chú 1 trang phân tích 6 nguồn sai số cân Load Cell + HX711 và ma trận giải pháp (S03-R3).
 - `sprint03_hardware_calibration_protocol.md`: Quy trình lắp kệ, hiệu chuẩn NVS, đo Linearity & Repeatability (S03-H1/H2/H3).
 - `cusum_and_event_sampling_note.md`: Ghi chú lý thuyết CUSUM, Event-Based Sampling, Debounce và Hysteresis (S04-R1/R2).
+- `label_qc_and_data_leakage_note.md`: Ghi chú kiểm soát chất lượng nhãn 3 lớp và chống rò rỉ dữ liệu khi chia theo session (S05-R1).
+- `retail_datasets_comparison_note.md`: Tài liệu đọc và so sánh bộ dữ liệu RP2K, SKU-110K, RPC và SmartShelf-VW (S05-R2).
 - `../thesis/manuscript/chapter3_weight_filter_and_state_machine_draft.md`: Bản nháp Methodology mô tả bộ lọc hai tầng và State Machine 4 pha (S04-W1).
+- `../thesis/manuscript/chapter3_dataset_design_draft.md`: Bản nháp mục Dataset Design mô tả chi tiết các kịch bản thực nghiệm A–F (S05-W1).
