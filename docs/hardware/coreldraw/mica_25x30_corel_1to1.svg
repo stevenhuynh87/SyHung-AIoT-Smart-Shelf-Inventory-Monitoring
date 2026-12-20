@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="600mm" height="400mm"
+     viewBox="0 0 600 400">
+  <title>CorelDRAW 1:1 Cut Sheet — 2 Tam Mica (250 x 300 mm) &amp; 2 Loadcell</title>
+  <g id="Khung_Ke_Tham_Chieu">
+    <rect x="0.5" y="0.5" width="599" height="399"
+          fill="#F8FAFC" stroke="#64748B" stroke-width="0.5" stroke-dasharray="6,4"/>
+    <text x="15" y="22" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#334155">
+      MÂM KỆ SẮT V LỖ (600 × 400 mm) — TỶ LỆ THẬT 1:1 (ĐƠN VỊ: mm)
+    </text>
+    <text x="15" y="388" font-family="Arial, sans-serif" font-size="8.5" fill="#DC2626">
+      * Quy ước cắt Laser CorelDRAW: Đường màu ĐỎ (#FF0000) = Cắt (Cut) | Đường nét đứt XANH (#0066CC) = Tham chiếu (Không cắt)
+    </text>
+  </g>
+  
+  <g id="Mica_1_Cut">
+    <!-- Duong cat laser: Do tuoi (#FF0000), net manh 0.1mm -->
+    <rect x="47.50" y="50.00" width="250.00" height="300.00"
+          rx="3" ry="3" fill="#0EA5E9" fill-opacity="0.08" stroke="#FF0000" stroke-width="0.25"/>
+    <!-- 2 Lo bat vit Loadcell M4 (O 4.5 mm, tam cach 15 mm) -->
+    <circle cx="172.50" cy="192.50" r="2.25" fill="none" stroke="#FF0000" stroke-width="0.25"/>
+    <circle cx="172.50" cy="207.50" r="2.25" fill="none" stroke="#FF0000" stroke-width="0.25"/>
+    <!-- Vi tri thanh Loadcell 5kg phia duoi (Tham chieu - khong cat) -->
+    <rect x="166.15" y="160.00" width="12.70" height="80.00"
+          fill="none" stroke="#0066CC" stroke-width="0.3" stroke-dasharray="3,2"/>
+    <text x="172.50" y="82.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#003366">MICA 1 (250 × 300 × 5 mm)</text>
+    <text x="172.50" y="148.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" fill="#0066CC">2 lỗ M4 (Ø4.5 mm, tâm cách 15 mm)</text>
+  </g>
+  
+  <g id="Mica_2_Cut">
+    <!-- Duong cat laser: Do tuoi (#FF0000), net manh 0.1mm -->
+    <rect x="302.50" y="50.00" width="250.00" height="300.00"
+          rx="3" ry="3" fill="#F43F5E" fill-opacity="0.08" stroke="#FF0000" stroke-width="0.25"/>
+    <!-- 2 Lo bat vit Loadcell M4 (O 4.5 mm, tam cach 15 mm) -->
+    <circle cx="427.50" cy="192.50" r="2.25" fill="none" stroke="#FF0000" stroke-width="0.25"/>
+    <circle cx="427.50" cy="207.50" r="2.25" fill="none" stroke="#FF0000" stroke-width="0.25"/>
+    <!-- Vi tri thanh Loadcell 5kg phia duoi (Tham chieu - khong cat) -->
+    <rect x="421.15" y="160.00" width="12.70" height="80.00"
+          fill="none" stroke="#0066CC" stroke-width="0.3" stroke-dasharray="3,2"/>
+    <text x="427.50" y="82.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#003366">MICA 2 (250 × 300 × 5 mm)</text>
+    <text x="427.50" y="148.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" fill="#0066CC">2 lỗ M4 (Ø4.5 mm, tâm cách 15 mm)</text>
+  </g>
+  <g id="Kich_Thuoc_Khe_Ho">
+    <line x1="297.50" y1="38.00"
+          x2="302.50" y2="38.00"
+          stroke="#DC2626" stroke-width="0.6"/>
+    <line x1="297.50" y1="32.00"
+          x2="297.50" y2="50.00"
+          stroke="#DC2626" stroke-width="0.35"/>
+    <line x1="302.50" y1="32.00"
+          x2="302.50" y2="50.00"
+          stroke="#DC2626" stroke-width="0.35"/>
+    <text x="300.00" y="32.00"
+          text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#DC2626">
+      Khe hở 5 mm
+    </text>
+  </g>
+</svg>

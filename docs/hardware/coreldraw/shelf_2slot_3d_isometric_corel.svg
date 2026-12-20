@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="420mm" height="297mm" viewBox="0 0 420 297">
+  <title>3D Isometric Vector CAD — AIoT Smart Shelf 2 Mica Plates (CorelDRAW Editable)</title>
+  <rect x="0" y="0" width="420" height="297" fill="#FFFFFF"/>
+  <g id="Title_Block">
+    <text x="16" y="22" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F172A">
+      MÔ HÌNH 3D KỆ AIoT — 2 TẤM MICA (25 × 30 cm) TRÊN 2 LOADCELL 5kg
+    </text>
+    <text x="16" y="31" font-family="Arial, sans-serif" font-size="5.5" fill="#475569">
+      File Vector chuẩn CorelDRAW (Có thể Ungroup chỉnh sửa từng đường nét, màu sắc &amp; chữ viết)
+    </text>
+  </g>
+  <g id="Shelf_Back_Posts">  <polygon points="116.41,43.00 120.78,45.52 116.41,48.04 112.05,45.52" fill="#CBD5E1" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="112.05,186.28 116.41,188.80 116.41,48.04 112.05,45.52" fill="#E2E8F0" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="120.78,186.28 116.41,188.80 116.41,48.04 120.78,45.52" fill="#94A3B8" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="116.41,183.22 121.71,186.28 116.41,189.34 111.11,186.28" fill="#334155" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="111.11,189.52 116.41,192.58 116.41,189.34 111.11,186.28" fill="#1E293B" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="121.71,189.52 116.41,192.58 116.41,189.34 121.71,186.28" fill="#0F172A" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="205.58,94.48 209.94,97.00 205.58,99.52 201.21,97.00" fill="#CBD5E1" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="201.21,237.76 205.58,240.28 205.58,99.52 201.21,97.00" fill="#E2E8F0" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="209.94,237.76 205.58,240.28 205.58,99.52 209.94,97.00" fill="#94A3B8" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="205.58,234.70 210.88,237.76 205.58,240.82 200.28,237.76" fill="#334155" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="200.28,241.00 205.58,244.06 205.58,240.82 200.28,237.76" fill="#1E293B" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="210.88,241.00 205.58,244.06 205.58,240.82 210.88,237.76" fill="#0F172A" stroke="#1E293B" stroke-width="0.35"/></g><g id="Bottom_Steel_Tray">  <polygon points="116.41,160.90 209.94,214.90 147.59,250.90 54.06,196.90" fill="#F1F5F9" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="54.06,201.40 147.59,255.40 147.59,250.90 54.06,196.90" fill="#E2E8F0" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="209.94,219.40 147.59,255.40 147.59,250.90 209.94,214.90" fill="#CBD5E1" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="91.47,185.20 175.65,233.80 172.53,235.60 88.35,187.00" fill="#94A3B8" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="88.35,189.16 172.53,237.76 172.53,235.60 88.35,187.00" fill="#64748B" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="175.65,235.96 172.53,237.76 172.53,235.60 175.65,233.80" fill="#475569" stroke="#1E293B" stroke-width="0.35"/></g><g id="Slot_1_Loadcell_And_Mica">  <polygon points="116.33,189.47 118.83,190.91 116.33,192.36 113.84,190.91" fill="#FCD34D" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="113.84,192.00 116.33,193.44 116.33,192.36 113.84,190.91" fill="#F59E0B" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="118.83,192.00 116.33,193.44 116.33,192.36 118.83,190.91" fill="#B45309" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="116.80,186.32 119.92,188.12 107.45,195.32 104.33,193.53" fill="#CBD5E1" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="104.33,196.05 107.45,197.84 107.45,195.32 104.33,193.53" fill="#94A3B8" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="119.92,190.65 107.45,197.84 107.45,195.32 119.92,188.12" fill="#64748B" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="108.07,190.65 110.57,192.09 108.07,193.53 105.58,192.09" fill="#FCD34D" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="105.58,193.16 108.07,194.61 108.07,193.53 105.58,192.09" fill="#F59E0B" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="110.57,193.16 108.07,194.61 108.07,193.53 110.57,192.09" fill="#B45309" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="116.02,163.19 154.99,185.69 108.23,212.69 69.26,190.19" fill="#BAE6FD" fill-opacity="0.82" stroke="#0284C7" stroke-width="0.55"/>
+    <polygon points="69.26,192.00 108.23,214.50 108.23,212.69 69.26,190.19" fill="#7DD3FC" fill-opacity="0.82" stroke="#0284C7" stroke-width="0.55"/>
+    <polygon points="154.99,187.50 108.23,214.50 108.23,212.69 154.99,185.69" fill="#38BDF8" fill-opacity="0.82" stroke="#0284C7" stroke-width="0.55"/></g><g id="Slot_2_Loadcell_And_Mica">  <polygon points="156.08,212.43 158.58,213.87 156.08,215.31 153.59,213.87" fill="#FCD34D" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="153.59,214.94 156.08,216.38 156.08,215.31 153.59,213.87" fill="#F59E0B" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="158.58,214.94 156.08,216.38 156.08,215.31 158.58,213.87" fill="#B45309" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="156.55,209.28 159.67,211.07 147.20,218.28 144.08,216.47" fill="#CBD5E1" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="144.08,219.00 147.20,220.79 147.20,218.28 144.08,216.47" fill="#94A3B8" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="159.67,213.59 147.20,220.79 147.20,218.28 159.67,211.07" fill="#64748B" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="147.82,213.59 150.32,215.03 147.82,216.47 145.33,215.03" fill="#FCD34D" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="145.33,216.12 147.82,217.56 147.82,216.47 145.33,215.03" fill="#F59E0B" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="150.32,216.12 147.82,217.56 147.82,216.47 150.32,215.03" fill="#B45309" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="155.77,186.15 194.74,208.65 147.98,235.64 109.01,213.15" fill="#FECDD3" fill-opacity="0.82" stroke="#E11D48" stroke-width="0.55"/>
+    <polygon points="109.01,214.94 147.98,237.44 147.98,235.64 109.01,213.15" fill="#FDA4AF" fill-opacity="0.82" stroke="#E11D48" stroke-width="0.55"/>
+    <polygon points="194.74,210.44 147.98,237.44 147.98,235.64 194.74,208.65" fill="#FB7185" fill-opacity="0.82" stroke="#E11D48" stroke-width="0.55"/></g><g id="Shelf_Front_Posts_And_Roof">  <polygon points="116.41,43.00 209.94,97.00 147.59,133.00 54.06,79.00" fill="#F8FAFC" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="54.06,83.50 147.59,137.50 147.59,133.00 54.06,79.00" fill="#E2E8F0" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="209.94,101.50 147.59,137.50 147.59,133.00 209.94,97.00" fill="#CBD5E1" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="58.42,76.48 62.79,79.00 58.42,81.52 54.06,79.00" fill="#CBD5E1" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="54.06,219.76 58.42,222.28 58.42,81.52 54.06,79.00" fill="#E2E8F0" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="62.79,219.76 58.42,222.28 58.42,81.52 62.79,79.00" fill="#94A3B8" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="58.42,216.70 63.72,219.76 58.42,222.82 53.12,219.76" fill="#334155" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="53.12,223.00 58.42,226.06 58.42,222.82 53.12,219.76" fill="#1E293B" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="63.72,223.00 58.42,226.06 58.42,222.82 63.72,219.76" fill="#0F172A" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="147.59,127.96 151.95,130.48 147.59,133.00 143.22,130.48" fill="#CBD5E1" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="143.22,271.24 147.59,273.76 147.59,133.00 143.22,130.48" fill="#E2E8F0" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="151.95,271.24 147.59,273.76 147.59,133.00 151.95,130.48" fill="#94A3B8" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.35"/>  <polygon points="147.59,268.18 152.89,271.24 147.59,274.30 142.29,271.24" fill="#334155" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="142.29,274.48 147.59,277.54 147.59,274.30 142.29,271.24" fill="#1E293B" stroke="#1E293B" stroke-width="0.35"/>
+    <polygon points="152.89,274.48 147.59,277.54 147.59,274.30 152.89,271.24" fill="#0F172A" stroke="#1E293B" stroke-width="0.35"/></g><g id="Dimensions_And_Callouts">
+  <line x1="116.41" y1="40.30" x2="209.94" y2="94.30" stroke="#0F172A" stroke-width="0.45"/>
+  <text x="157.18" y="64.30" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#0F172A">60 cm (600 mm)</text>
+  <line x1="209.94" y1="94.30" x2="147.59" y2="130.30" stroke="#0F172A" stroke-width="0.45"/>
+  <text x="194.77" y="110.30" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#0F172A">40 cm (400 mm)</text>
+  <line x1="213.84" y1="243.25" x2="213.84" y2="99.25" stroke="#0F172A" stroke-width="0.45"/>
+  <text x="219.84" y="171.25" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#0F172A">80 cm</text>
+  <rect x="88.12" y="174.03" width="48" height="9.5" rx="2" fill="#0284C7"/>
+  <text x="112.12" y="180.53" text-anchor="middle" font-family="Arial, sans-serif" font-size="4.4" font-weight="bold" fill="#FFFFFF">Mica 1 (25 × 30 cm)</text>
+  <rect x="127.88" y="196.97" width="48" height="9.5" rx="2" fill="#E11D48"/>
+  <text x="151.88" y="203.47" text-anchor="middle" font-family="Arial, sans-serif" font-size="4.4" font-weight="bold" fill="#FFFFFF">Mica 2 (25 × 30 cm)</text>
+  <text x="106.28" y="227.55" text-anchor="middle" font-family="Arial, sans-serif" font-size="4.5" font-weight="bold" fill="#E11D48">Khe hở 5 mm (Chống truyền lực chéo)</text>
+</g><g id="Side_View_And_Specs_Panel">
+  <rect x="275" y="25" width="132" height="252" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.5"/>
+  <text x="283" y="38" font-family="Arial, sans-serif" font-size="6.5" font-weight="bold" fill="#0F172A">CHI TIẾT LẮP ĐẶT CHỮ Z (SIDE VIEW)</text>
+  <rect x="288" y="55" width="105" height="6" fill="#BAE6FD" stroke="#0284C7" stroke-width="0.4"/>
+  <rect x="360" y="61" width="12" height="6" fill="#F59E0B" stroke="#B45309" stroke-width="0.35"/>
+  <rect x="302" y="67" width="76" height="12" fill="#CBD5E1" stroke="#334155" stroke-width="0.4"/>
+  <rect x="308" y="79" width="12" height="6" fill="#F59E0B" stroke="#B45309" stroke-width="0.35"/>
+  <rect x="288" y="85" width="105" height="5" fill="#94A3B8" stroke="#1E293B" stroke-width="0.4"/>
+  <text x="288" y="51" font-family="Arial, sans-serif" font-size="4.5" fill="#0284C7">Tấm Mica (250 × 300 × 5 mm)</text>
+  <text x="376" y="65" font-family="Arial, sans-serif" font-size="4.2" fill="#B45309">Long đền 6mm</text>
+  <text x="324" y="75" font-family="Arial, sans-serif" font-size="4.5" font-weight="bold" fill="#0F172A">Loadcell 5kg</text>
+  <text x="288" y="99" font-family="Arial, sans-serif" font-size="4.5" fill="#334155">Mâm tôn + Nẹp chống võng</text>
+
+  <text x="283" y="122" font-family="Arial, sans-serif" font-size="6.5" font-weight="bold" fill="#0F172A">MẶT BẰNG BỐ TRÍ (TOP VIEW)</text>
+  <rect x="286" y="130" width="110" height="73.3" fill="#FFFFFF" stroke="#334155" stroke-width="0.6"/>
+  <rect x="294.7" y="139.2" width="45.8" height="55.0" rx="1" fill="#E0F2FE" stroke="#0284C7" stroke-width="0.5"/>
+  <rect x="341.4" y="139.2" width="45.8" height="55.0" rx="1" fill="#FFE4E6" stroke="#E11D48" stroke-width="0.5"/>
+  <text x="317.6" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" font-weight="bold" fill="#0369A1">Mica 1</text>
+  <text x="317.6" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="4.2" fill="#0369A1">25 × 30 cm</text>
+  <text x="364.3" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" font-weight="bold" fill="#BE123C">Mica 2</text>
+  <text x="364.3" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="4.2" fill="#BE123C">25 × 30 cm</text>
+  <text x="341" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="4.5" font-weight="bold" fill="#E11D48">Khoảng hở giữa 2 tấm: 5 mm (0.5 cm)</text>
+
+  <text x="283" y="232" font-family="Arial, sans-serif" font-size="6" font-weight="bold" fill="#0F172A">THÔNG SỐ CHUẨN CORELDRAW</text>
+  <text x="283" y="243" font-family="Arial, sans-serif" font-size="4.6" fill="#334155">✓ Khung kệ 2 tầng: 600 × 400 × 800 mm</text>
+  <text x="283" y="252" font-family="Arial, sans-serif" font-size="4.6" fill="#334155">✓ 2 tấm mica rời: 250 × 300 × 5 mm</text>
+  <text x="283" y="261" font-family="Arial, sans-serif" font-size="4.6" fill="#334155">✓ 2 Loadcell 5kg + Long đền 5–8 mm</text>
+  <text x="283" y="270" font-family="Arial, sans-serif" font-size="4.6" fill="#334155">✓ Chừa 47.5 mm mép né ke góc V lỗ</text>
+</g>
+</svg>

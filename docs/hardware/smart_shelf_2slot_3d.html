@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D CAD — Kệ Thông Minh AIoT 2 Tấm Mica (25 × 30 cm) & 2 Loadcell</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    :root {
+      --glass-bg: rgba(15, 23, 42, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --accent-blue: #38bdf8;
+      --accent-rose: #fb7185;
+      --accent-emerald: #34d399;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #0f172a 0%, #020617 70%);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #f8fafc;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      will-change: transform;
+      transition: transform 0.3s ease-out, border-color 0.3s ease-out;
+    }
+    .glass-panel:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .btn-pill {
+      transition: all 0.3s ease-out;
+      will-change: transform;
+    }
+    .btn-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+    }
+    .btn-pill.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border-color: rgba(125, 211, 252, 0.6);
+    }
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .callout-tag {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      transition: opacity 0.3s ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="labels-layer"></div>
+
+  <!-- Top Header Floating HUD -->
+  <header class="glass-panel fixed top-4 left-4 z-10 px-5 py-3.5 max-w-md hud-card">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span class="text-[11px] uppercase tracking-widest text-sky-400 font-semibold">AIoT Smart Shelf • 3D Mechanical CAD</span>
+    </div>
+    <h1 class="text-lg font-bold mt-1 text-white">2 Tấm Mica (25 × 30 cm) & 2 Loadcell 5kg</h1>
+    <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">
+      Lắp đặt lọt lòng trên khung kệ sắt V lỗ <span class="text-sky-300 font-semibold">60 × 40 × 80 cm</span> (2 tầng),
+      khoảng hở trung tâm <span class="text-rose-300 font-semibold">5 mm</span> chống truyền lực chéo.
+    </p>
+  </header>
+
+  <!-- Right Specs Card -->
+  <aside class="glass-panel fixed top-4 right-4 z-10 p-4 w-72 hud-card hidden md:block">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-2.5 flex items-center justify-between">
+      <span>Thông Số Kích Thước Chuẩn</span>
+      <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">1:1 cm</span>
+    </h2>
+    <ul class="space-y-2 text-xs text-slate-200">
+      <li class="flex justify-between border-b border-white/10 pb-1.5">
+        <span class="text-slate-400">Khung kệ V lỗ 2 tầng:</span>
+        <span class="font-semibold">60 × 40 × 80 cm</span>
+      </li>
+      <li class="flex justify-between border-b border-white/10 pb-1.5">
+        <span class="text-slate-400">Mica 1 (Trái) & Mica 2 (Phải):</span>
+        <span class="font-semibold text-sky-300">25 × 30 × 0.5 cm</span>
+      </li>
+      <li class="flex justify-between border-b border-white/10 pb-1.5">
+        <span class="text-slate-400">Khe hở chống cross-talk:</span>
+        <span class="font-semibold text-rose-300">5 mm (0.5 cm)</span>
+      </li>
+      <li class="flex justify-between border-b border-white/10 pb-1.5">
+        <span class="text-slate-400">Tổng chiều ngang 2 khay:</span>
+        <span class="font-semibold text-emerald-300">50.5 cm &lt; 60 cm ✓</span>
+      </li>
+      <li class="flex justify-between border-b border-white/10 pb-1.5">
+        <span class="text-slate-400">Long đền nâng Loadcell:</span>
+        <span class="font-semibold">6 mm (5–8 mm)</span>
+      </li>
+      <li class="flex justify-between">
+        <span class="text-slate-400">Cảm biến tải trọng:</span>
+        <span class="font-semibold">2 × Bar 5kg + HX711</span>
+      </li>
+    </ul>
+    <div class="mt-3 p-2.5 rounded-lg bg-amber-500/10 border border-amber-400/25 text-[11px] text-amber-200 leading-snug">
+      <b>Mẹo lắp đặt:</b> Xếp cạnh <b>25 cm</b> theo chiều ngang (25+25+0.5 = 50.5 cm), chừa ~4.7 cm hai bên mép để né ke góc tam giác V lỗ.
+    </div>
+  </aside>
+
+  <!-- Bottom Control Dock -->
+  <nav class="glass-panel fixed bottom-4 left-1/2 -translate-x-1/2 z-10 px-3 py-2.5 flex flex-wrap items-center justify-center gap-2 hud-card max-w-[95vw]">
+    <button onclick="setCameraPreset('iso', this)" class="btn-pill active px-3 py-1.5 rounded-xl text-xs font-semibold border border-white/15 bg-white/5">
+      Góc nhìn 3D
+    </button>
+    <button onclick="setCameraPreset('top', this)" class="btn-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-white/15 bg-white/5">
+      Mặt trên (Top View)
+    </button>
+    <button onclick="setCameraPreset('closeup', this)" class="btn-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-white/15 bg-white/5">
+      Cận cảnh Loadcell
+    </button>
+    <button onclick="setCameraPreset('front', this)" class="btn-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-white/15 bg-white/5">
+      Mặt trước
+    </button>
+    <div class="w-px h-5 bg-white/15 mx-1 hidden sm:block"></div>
+    <button id="btn-explode" onclick="toggleExplode()" class="btn-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-amber-400/35 bg-amber-500/15 text-amber-200">
+      Tách lớp (Explode)
+    </button>
+    <button id="btn-products" onclick="toggleProducts()" class="btn-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-emerald-400/35 bg-emerald-500/15 text-emerald-200">
+      Ẩn/Hiện lon nước
+    </button>
+    <button id="btn-labels" onclick="toggleLabels()" class="btn-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-sky-400/35 bg-sky-500/15 text-sky-200">
+      Nhãn chú thích
+    </button>
+    <button onclick="exportSnapshot()" class="btn-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-purple-400/40 bg-purple-500/20 text-purple-200">
+      📸 Ảnh PNG
+    </button>
+    <button onclick="export3DVectorSVGForCorel()" class="btn-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-cyan-400/45 bg-cyan-500/20 text-cyan-200">
+      🎨 Xuất .SVG 3D (CorelDRAW)
+    </button>
+    <button onclick="exportLaserDXFForCorel()" class="btn-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-rose-400/45 bg-rose-500/20 text-rose-200">
+      📐 Xuất .DXF Laser 1:1
+    </button>
+  </nav>
+
+  <script>
+    // Scene Setup (1 unit = 1 cm)
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.5, 500);
+    camera.position.set(58, 48, 72);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 20, 0);
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.75));
+    const mainLight = new THREE.DirectionalLight(0xffffff, 1.05);
+    mainLight.position.set(45, 95, 55);
+    mainLight.castShadow = true;
+    mainLight.shadow.mapSize.width = 2048;
+    mainLight.shadow.mapSize.height = 2048;
+    scene.add(mainLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.45);
+    rimLight.position.set(-60, 40, -50);
+    scene.add(rimLight);
+
+    // Floor Grid
+    const grid = new THREE.GridHelper(160, 32, 0x38bdf8, 0x1e293b);
+    grid.position.y = 0;
+    grid.material.opacity = 0.35;
+    grid.material.transparent = true;
+    scene.add(grid);
+
+    // Materials
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.45, roughness: 0.38 });
+    const darkRubberMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 });
+    const aluminumMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.85, roughness: 0.25 });
+    const washerMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.75, roughness: 0.3 });
+    const mica1Mat = new THREE.MeshPhysicalMaterial({
+      color: 0xe0f2fe,
+      transparent: true,
+      opacity: 0.86,
+      roughness: 0.12,
+      metalness: 0.05,
+      clearcoat: 0.9,
+      side: THREE.DoubleSide
+    });
+    const mica2Mat = new THREE.MeshPhysicalMaterial({
+      color: 0xffe4e6,
+      transparent: true,
+      opacity: 0.86,
+      roughness: 0.12,
+      metalness: 0.05,
+      clearcoat: 0.9,
+      side: THREE.DoubleSide
+    });
+
+    // Shelf Frame (60 x 40 x 80 cm)
+    const shelfGroup = new THREE.Group();
+    scene.add(shelfGroup);
+
+    const W = 60, D = 40, H = 80;
+    const postThickness = 2.8;
+    const legPositions = [
+      [-W/2 + postThickness/2, -D/2 + postThickness/2],
+      [ W/2 - postThickness/2, -D/2 + postThickness/2],
+      [-W/2 + postThickness/2,  D/2 - postThickness/2],
+      [ W/2 - postThickness/2,  D/2 - postThickness/2],
+    ];
+
+    legPositions.forEach(([lx, lz]) => {
+      // L-angle vertical post
+      const post = new THREE.Mesh(new THREE.BoxGeometry(postThickness, H, postThickness), steelMat);
+      post.position.set(lx, H/2, lz);
+      post.castShadow = true;
+      shelfGroup.add(post);
+
+      // Rubber foot
+      const foot = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.2, 3.4), darkRubberMat);
+      foot.position.set(lx, 1.1, lz);
+      shelfGroup.add(foot);
+    });
+
+    // Bottom Steel Tray (y = 14 cm) & Top Roof Tray (y = 77 cm)
+    const baseTrayY = 14.0;
+    const trayThickness = 2.5;
+    const baseTray = new THREE.Mesh(new THREE.BoxGeometry(W, trayThickness, D), steelMat);
+    baseTray.position.set(0, baseTrayY, 0);
+    baseTray.receiveShadow = true;
+    baseTray.castShadow = true;
+    shelfGroup.add(baseTray);
+
+    const roofTray = new THREE.Mesh(new THREE.BoxGeometry(W, trayThickness, D), steelMat);
+    roofTray.position.set(0, H - trayThickness/2, 0);
+    roofTray.castShadow = true;
+    shelfGroup.add(roofTray);
+
+    // Anti-sag reinforcement bar under bottom tray
+    const braceBar = new THREE.Mesh(new THREE.BoxGeometry(W - 6, 1.2, 2.0), aluminumMat);
+    braceBar.position.set(0, baseTrayY - trayThickness/2 - 0.6, 0);
+    shelfGroup.add(braceBar);
+
+    // Camera + LED Strip mounted under Top Roof
+    const camBox = new THREE.Mesh(new THREE.BoxGeometry(6, 3, 4), darkRubberMat);
+    camBox.position.set(0, H - trayThickness - 1.5, D/2 - 4);
+    camBox.rotation.x = 0.55;
+    shelfGroup.add(camBox);
+
+    const ledStrip = new THREE.Mesh(
+      new THREE.BoxGeometry(44, 0.7, 1.5),
+      new THREE.MeshBasicMaterial({ color: 0xfef08a })
+    );
+    ledStrip.position.set(0, H - trayThickness - 0.4, 0);
+    shelfGroup.add(ledStrip);
+
+    // Active Weighing Layer (Explodable Components)
+    const GAP_CM = 0.5;          // 5 mm gap
+    const MICA_W = 25.0;         // 25 cm
+    const MICA_D = 30.0;         // 30 cm
+    const MICA_T = 0.5;          // 5 mm thick
+    const WASHER_H = 0.6;        // 6 mm washer lift
+    const LC_H = 1.27;           // 12.7 mm loadcell height
+    const LC_L = 8.0;            // 80 mm loadcell length
+    const LC_W = 1.27;           // 12.7 mm width
+
+    const trayTopY = baseTrayY + trayThickness / 2;
+    const slotCenterOffset = (MICA_W / 2) + (GAP_CM / 2); // 12.75 cm
+
+    const animatedParts = [];
+
+    function buildWeighingSlot(xCenter, mat, edgeColorHex, productColorHex, labelName) {
+      const slotGroup = new THREE.Group();
+      slotGroup.position.set(xCenter, 0, 0);
+      scene.add(slotGroup);
+
+      // 1. Bottom Spacer Washers (Fixed end on steel tray)
+      const lowerWasher = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, WASHER_H, 20), washerMat);
+      lowerWasher.position.set(0, trayTopY + WASHER_H/2, -2.5);
+      slotGroup.add(lowerWasher);
+
+      // 2. Loadcell Bar (8.0 x 1.27 x 1.27 cm, aligned along Z axis)
+      const lcBaseY = trayTopY + WASHER_H;
+      const loadcell = new THREE.Mesh(new THREE.BoxGeometry(LC_W, LC_H, LC_L), aluminumMat);
+      loadcell.position.set(0, lcBaseY + LC_H/2, 0);
+      loadcell.castShadow = true;
+      slotGroup.add(loadcell);
+
+      // Visual Figure-8 holes on loadcell side
+      const holeMat = new THREE.MeshBasicMaterial({ color: 0x334155 });
+      [-0.65, 0.65].forEach(dz => {
+        const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, LC_W + 0.08, 16), holeMat);
+        hole.rotation.z = Math.PI / 2;
+        hole.position.set(0, lcBaseY + LC_H/2, dz);
+        slotGroup.add(hole);
+      });
+
+      // 3. Upper Spacer Washers (Load-bearing end under Mica)
+      const upperWasherY = lcBaseY + LC_H;
+      const upperWasher = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, WASHER_H, 20), washerMat);
+      upperWasher.position.set(0, upperWasherY + WASHER_H/2, 2.5);
+      slotGroup.add(upperWasher);
+
+      // 4. Mica Plate (25 x 30 x 0.5 cm)
+      const micaRestY = upperWasherY + WASHER_H + MICA_T / 2;
+      const micaMesh = new THREE.Mesh(new THREE.BoxGeometry(MICA_W, MICA_T, MICA_D), mat);
+      micaMesh.position.set(0, micaRestY, 0);
+      micaMesh.castShadow = true;
+      micaMesh.receiveShadow = true;
+
+      // Crisp CAD Edge outline on Mica
+      const edges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(MICA_W, MICA_T, MICA_D)),
+        new THREE.LineBasicMaterial({ color: edgeColorHex, linewidth: 2 })
+      );
+      micaMesh.add(edges);
+      slotGroup.add(micaMesh);
+
+      // 5. Demo Cans on Mica
+      const cansGroup = new THREE.Group();
+      const canRestY = micaRestY + MICA_T / 2;
+      const canOffsets = [
+        [-5.5, -6.5], [0, -6.5], [5.5, -6.5],
+        [-5.5,  5.5], [0,  5.5], [5.5,  5.5]
+      ];
+      const canMat = new THREE.MeshStandardMaterial({ color: productColorHex, metalness: 0.35, roughness: 0.3 });
+      const lidMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.8, roughness: 0.2 });
+
+      canOffsets.forEach(([cx, cz]) => {
+        const can = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 11.5, 24), canMat);
+        can.position.set(cx, canRestY + 5.75, cz);
+        can.castShadow = true;
+        const lid = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.2, 0.5, 24), lidMat);
+        lid.position.y = 5.85;
+        can.add(lid);
+        cansGroup.add(can);
+      });
+      slotGroup.add(cansGroup);
+
+      animatedParts.push({
+        loadcell, lcRestY: lcBaseY + LC_H/2,
+        upperWasher, upperWasherRestY: upperWasherY + WASHER_H/2,
+        micaMesh, micaRestY,
+        cansGroup, cansRestOffset: 0
+      });
+
+      return { slotGroup, micaMesh, loadcell, labelName };
+    }
+
+    const slot1 = buildWeighingSlot(-slotCenterOffset, mica1Mat, 0x38bdf8, 0xdc2626, 'Mica 1');
+    const slot2 = buildWeighingSlot(+slotCenterOffset, mica2Mat, 0xfb7185, 0x2563eb, 'Mica 2');
+
+    // Center Gap Dimension Helper Line (5 mm highlight)
+    const gapGlow = new THREE.Mesh(
+      new THREE.BoxGeometry(GAP_CM, 0.65, MICA_D + 2),
+      new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.55 })
+    );
+    gapGlow.position.set(0, trayTopY + WASHER_H * 2 + LC_H + 0.25, 0);
+    scene.add(gapGlow);
+
+    // Floating 3D Callout Labels Projected to Screen
+    const labelTargets = [
+      { id: 'lbl-mica1', text: 'Mica 1 (25 × 30 cm)', bg: 'rgba(2, 132, 199, 0.85)', border: '#7dd3fc', pos: new THREE.Vector3(-slotCenterOffset, 20.5, 0) },
+      { id: 'lbl-mica2', text: 'Mica 2 (25 × 30 cm)', bg: 'rgba(225, 29, 72, 0.85)', border: '#fda4af', pos: new THREE.Vector3(+slotCenterOffset, 20.5, 0) },
+      { id: 'lbl-gap',   text: 'Khe hở: 5 mm (Chống Cross-talk)', bg: 'rgba(244, 63, 94, 0.9)', border: '#fecdd3', pos: new THREE.Vector3(0, 21.5, MICA_D/2 + 1) },
+      { id: 'lbl-lc1',   text: 'Loadcell 1 (5kg) + Long đền 6mm', bg: 'rgba(15, 23, 42, 0.85)', border: '#94a3b8', pos: new THREE.Vector3(-slotCenterOffset, 15.8, 4.5) },
+      { id: 'lbl-lc2',   text: 'Loadcell 2 (5kg) + Long đền 6mm', bg: 'rgba(15, 23, 42, 0.85)', border: '#94a3b8', pos: new THREE.Vector3(+slotCenterOffset, 15.8, 4.5) },
+      { id: 'lbl-cam',   text: 'Camera & Đèn LED (Nóc 80cm)', bg: 'rgba(16, 185, 129, 0.85)', border: '#6ee7b7', pos: new THREE.Vector3(0, 74, 14) }
+    ];
+
+    const labelsLayer = document.getElementById('labels-layer');
+    labelTargets.forEach(item => {
+      const el = document.createElement('div');
+      el.id = item.id;
+      el.className = 'callout-tag';
+      el.textContent = item.text;
+      el.style.background = item.bg;
+      el.style.border = `1px solid ${item.border}`;
+      labelsLayer.appendChild(el);
+      item.el = el;
+    });
+
+    // Interactive States & GSAP Transitions
+    let isExploded = false;
+    let showProducts = true;
+    let showLabels = true;
+
+    function setCameraPreset(preset, btnEl) {
+      document.querySelectorAll('nav .btn-pill').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const presets = {
+        iso:     { pos: [58, 48, 72], target: [0, 24, 0] },
+        top:     { pos: [0, 92, 0.1], target: [0, 18, 0] },
+        closeup: { pos: [16, 20, 34], target: [0, 17, 0] },
+        front:   { pos: [0, 32, 92], target: [0, 28, 0] }
+      };
+      const p = presets[preset];
+      gsap.to(camera.position, { x: p.pos[0], y: p.pos[1], z: p.pos[2], duration: 0.9, ease: 'power3.out' });
+      gsap.to(controls.target, { x: p.target[0], y: p.target[1], z: p.target[2], duration: 0.9, ease: 'power3.out' });
+    }
+
+    function toggleExplode() {
+      isExploded = !isExploded;
+      const btn = document.getElementById('btn-explode');
+      btn.classList.toggle('active', isExploded);
+
+      animatedParts.forEach(p => {
+        gsap.to(p.loadcell.position, { y: p.lcRestY + (isExploded ? 4 : 0), duration: 0.7, ease: 'power2.out' });
+        gsap.to(p.upperWasher.position, { y: p.upperWasherRestY + (isExploded ? 9 : 0), duration: 0.7, ease: 'power2.out' });
+        gsap.to(p.micaMesh.position, { y: p.micaRestY + (isExploded ? 15 : 0), duration: 0.7, ease: 'power2.out' });
+        gsap.to(p.cansGroup.position, { y: isExploded ? 23 : 0, duration: 0.7, ease: 'power2.out' });
+      });
+    }
+
+    function toggleProducts() {
+      showProducts = !showProducts;
+      animatedParts.forEach(p => {
+        p.cansGroup.visible = showProducts;
+      });
+    }
+
+    function toggleLabels() {
+      showLabels = !showLabels;
+      labelsLayer.style.opacity = showLabels ? '1' : '0';
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = url;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportSnapshot() {
+      renderer.render(scene, camera);
+      const link = document.createElement('a');
+      link.download = 'smart_shelf_2_mica_25x30_3d.png';
+      link.href = renderer.domElement.toDataURL('image/png');
+      link.click();
+    }
+
+    function exportLaserDXFForCorel() {
+      // Exact 1:1 millimeter DXF (AC1009/R12) compatible with CorelDRAW X4 - 2025
+      const shelfW = 600, shelfD = 400, micaW = 250, micaD = 300, gap = 5;
+      const holeR = 2.25, holeSpan = 15, lcW = 12.7, lcL = 80;
+      const mx = (shelfW - (2 * micaW + gap)) / 2;
+      const my = (shelfD - micaD) / 2;
+      const dxfLine = (x1, y1, x2, y2, layer, color) =>
+        `0\nLINE\n8\n${layer}\n62\n${color}\n10\n${x1.toFixed(3)}\n20\n${y1.toFixed(3)}\n30\n0.0\n11\n${x2.toFixed(3)}\n21\n${y2.toFixed(3)}\n31\n0.0\n`;
+      const dxfRect = (x, y, w, h, layer, color) =>
+        dxfLine(x, y, x + w, y, layer, color) +
+        dxfLine(x + w, y, x + w, y + h, layer, color) +
+        dxfLine(x + w, y + h, x, y + h, layer, color) +
+        dxfLine(x, y + h, x, y, layer, color);
+      const dxfCircle = (cx, cy, r, layer, color) =>
+        `0\nCIRCLE\n8\n${layer}\n62\n${color}\n10\n${cx.toFixed(3)}\n20\n${cy.toFixed(3)}\n30\n0.0\n40\n${r.toFixed(3)}\n`;
+
+      let ents = dxfRect(0, 0, shelfW, shelfD, 'REF_SHELF', 5);
+      [mx, mx + micaW + gap].forEach((sx) => {
+        ents += dxfRect(sx, my, micaW, micaD, 'CUT_MICA', 1);
+        const cx = sx + micaW / 2;
+        const cy = my + micaD / 2;
+        ents += dxfRect(cx - lcW / 2, cy - lcL / 2, lcW, lcL, 'REF_SHELF', 5);
+        ents += dxfCircle(cx, cy - holeSpan / 2, holeR, 'CUT_MICA', 1);
+        ents += dxfCircle(cx, cy + holeSpan / 2, holeR, 'CUT_MICA', 1);
+      });
+
+      const dxf =
+        "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$INSUNITS\n70\n4\n9\n$MEASUREMENT\n70\n1\n0\nENDSEC\n" +
+        "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n2\n" +
+        "0\nLAYER\n2\nCUT_MICA\n70\n0\n62\n1\n6\nCONTINUOUS\n" +
+        "0\nLAYER\n2\nREF_SHELF\n70\n0\n62\n5\n6\nCONTINUOUS\n0\nENDTAB\n0\nENDSEC\n" +
+        "0\nSECTION\n2\nENTITIES\n" + ents + "0\nENDSEC\n0\nEOF\n";
+
+      triggerDownload('mica_25x30_laser_cut_1to1.dxf', dxf, 'application/dxf');
+    }
+
+    function export3DVectorSVGForCorel() {
+      // Project visible Three.js 3D faces from current camera angle into CorelDRAW-editable SVG vectors
+      scene.updateMatrixWorld(true);
+      camera.updateMatrixWorld(true);
+      const svgW = 297, svgH = 210; // A4 Landscape (mm)
+      const camAspect = camera.aspect || (svgW / svgH);
+      const drawH = svgH;
+      const drawW = drawH * camAspect;
+      const xOffset = (svgW - drawW) / 2;
+      const faces = [];
+      const lightDir = new THREE.Vector3(0.45, 0.8, 0.4).normalize();
+
+      const isVisibleRecursive = (obj) => {
+        let cur = obj;
+        while (cur) {
+          if (!cur.visible) return false;
+          cur = cur.parent;
+        }
+        return true;
+      };
+
+      const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+      const e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), nVec = new THREE.Vector3();
+
+      scene.traverse((obj) => {
+        if (!obj.isMesh || !isVisibleRecursive(obj) || !obj.geometry) return;
+        const posAttr = obj.geometry.attributes.position;
+        if (!posAttr) return;
+        const index = obj.geometry.index;
+        const triCount = index ? index.count / 3 : posAttr.count / 3;
+        const baseColor = obj.material && obj.material.color ? obj.material.color.clone() : new THREE.Color(0xcccccc);
+        const opacity = obj.material && obj.material.transparent ? obj.material.opacity : 1.0;
+
+        for (let t = 0; t < triCount; t++) {
+          const i0 = index ? index.getX(t * 3) : t * 3;
+          const i1 = index ? index.getX(t * 3 + 1) : t * 3 + 1;
+          const i2 = index ? index.getX(t * 3 + 2) : t * 3 + 2;
+
+          vA.fromBufferAttribute(posAttr, i0).applyMatrix4(obj.matrixWorld);
+          vB.fromBufferAttribute(posAttr, i1).applyMatrix4(obj.matrixWorld);
+          vC.fromBufferAttribute(posAttr, i2).applyMatrix4(obj.matrixWorld);
+
+          e1.subVectors(vB, vA);
+          e2.subVectors(vC, vA);
+          nVec.crossVectors(e1, e2).normalize();
+
+          const sA = vA.clone().project(camera);
+          const sB = vB.clone().project(camera);
+          const sC = vC.clone().project(camera);
+
+          // Back-face culling in NDC space
+          const cross2d = (sB.x - sA.x) * (sC.y - sA.y) - (sB.y - sA.y) * (sC.x - sA.x);
+          if (cross2d <= 0) continue;
+
+          const shade = 0.55 + 0.45 * Math.max(0, nVec.dot(lightDir));
+          const c = baseColor.clone().multiplyScalar(shade);
+          const hex = '#' + c.getHexString();
+          const avgZ = (sA.z + sB.z + sC.z) / 3;
+
+          const toPx = (ndc) => `${(xOffset + (ndc.x + 1) * 0.5 * drawW).toFixed(2)},${((1 - ndc.y) * 0.5 * drawH).toFixed(2)}`;
+          faces.push({
+            avgZ,
+            pts: `${toPx(sA)} ${toPx(sB)} ${toPx(sC)}`,
+            fill: hex,
+            opacity
+          });
+        }
+      });
+
+      // Painter's algorithm sort (farthest first)
+      faces.sort((a, b) => b.avgZ - a.avgZ);
+
+      const polys = faces.map((f) => {
+        const op = f.opacity < 0.99 ? ` fill-opacity="${f.opacity.toFixed(2)}"` : '';
+        return `  <polygon points="${f.pts}" fill="${f.fill}"${op} stroke="${f.fill}" stroke-width="0.12"/>`;
+      }).join('\n');
+
+      const svg =
+        `<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n` +
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${svgW}mm" height="${svgH}mm" viewBox="0 0 ${svgW} ${svgH}">\n` +
+        `  <title>3D Smart Shelf Vector Export for CorelDRAW</title>\n` +
+        `  <rect x="0" y="0" width="${svgW}" height="${svgH}" fill="#FFFFFF"/>\n` +
+        `  <g id="Smart_Shelf_3D_Polygons">\n${polys}\n  </g>\n` +
+        `</svg>\n`;
+
+      triggerDownload('smart_shelf_2_mica_3d_corel.svg', svg, 'image/svg+xml');
+    }
+
+    // Staggered Entrance Motion (Antigravity Design Rule)
+    gsap.from('.hud-card', {
+      y: 22,
+      opacity: 0,
+      duration: 0.7,
+      stagger: 0.1,
+      ease: 'power3.out'
+    });
+
+    // Animation Loop
+    const tempV = new THREE.Vector3();
+    function updateLabels() {
+      if (!showLabels) return;
+      const wHalf = window.innerWidth / 2;
+      const hHalf = window.innerHeight / 2;
+      labelTargets.forEach(item => {
+        tempV.copy(item.pos);
+        if (isExploded && (item.id.includes('mica') || item.id === 'lbl-gap')) {
+          tempV.y += 15;
+        }
+        tempV.project(camera);
+        if (tempV.z > 1) {
+          item.el.style.display = 'none';
+        } else {
+          item.el.style.display = 'block';
+          item.el.style.left = `${(tempV.x * wHalf) + wHalf}px`;
+          item.el.style.top  = `${-(tempV.y * hHalf) + hHalf}px`;
+        }
+      });
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      updateLabels();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
