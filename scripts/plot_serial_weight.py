@@ -324,8 +324,10 @@ def capture_live_serial(
     baud: int = 115200,
     duration_s: float = 20.0,
     csv_mode_cmd: bool = True,
+    boot_timeout_s: float = 15.0,
+    raw_log_path: Path | None = None,
 ) -> list[WeightSample]:
-    """Capture live lines from ESP32 Serial port (`pyserial` imported lazily)."""
+    """Wait for ESP32 Wi-Fi boot timeout/connect, capture live Serial lines, and log raw stream."""
     try:
         import serial  # type: ignore[import-untyped]
     except ImportError as exc:
@@ -334,18 +336,59 @@ def capture_live_serial(
         ) from exc
 
     samples: list[WeightSample] = []
-    with serial.Serial(port, baud, timeout=1.0) as ser:
-        time.sleep(0.5)
-        if csv_mode_cmd:
-            ser.write(b"csv\n")
-        deadline = time.monotonic() + duration_s
-        idx = 0
-        while time.monotonic() < deadline:
-            raw_line = ser.readline().decode("utf-8", errors="ignore")
-            parsed = parse_serial_line(raw_line, sample_idx=idx)
-            if parsed is not None:
-                samples.append(parsed)
-                idx += 1
+    log_fh = None
+    if raw_log_path is not None:
+        raw_log_path.parent.mkdir(parents=True, exist_ok=True)
+        log_fh = raw_log_path.open("a", encoding="utf-8")
+
+    try:
+        with serial.Serial(port, baud, timeout=1.0) as ser:
+            if log_fh is not None:
+                log_fh.write(f"\n=== plot_serial_weight live capture ({port} @ {baud}) ===\n")
+            boot_deadline = time.monotonic() + boot_timeout_s
+            while time.monotonic() < boot_deadline:
+                boot_line = ser.readline().decode("utf-8", errors="ignore").strip()
+                if not boot_line:
+                    continue
+                if log_fh is not None:
+                    log_fh.write(boot_line + "\n")
+                if (
+                    "[WiFi] Offline" in boot_line
+                    or "[WiFi] Connected" in boot_line
+                    or "[MQTT] Connected" in boot_line
+                    or parse_serial_line(boot_line) is not None
+                ):
+                    break
+
+            ser.write(b"s\n")
+            status_deadline = time.monotonic() + 2.0
+            while time.monotonic() < status_deadline:
+                st_line = ser.readline().decode("utf-8", errors="ignore").strip()
+                if not st_line:
+                    continue
+                if log_fh is not None:
+                    log_fh.write(st_line + "\n")
+                print(st_line)
+                if "[STATUS]" in st_line:
+                    break
+
+            if csv_mode_cmd:
+                ser.write(b"csv\n")
+            deadline = time.monotonic() + duration_s
+            idx = 0
+            while time.monotonic() < deadline:
+                raw_line = ser.readline().decode("utf-8", errors="ignore").strip()
+                if not raw_line:
+                    continue
+                if log_fh is not None:
+                    log_fh.write(raw_line + "\n")
+                parsed = parse_serial_line(raw_line, sample_idx=idx)
+                if parsed is not None:
+                    samples.append(parsed)
+                    idx += 1
+    finally:
+        if log_fh is not None:
+            log_fh.close()
     return samples
 
 
@@ -370,6 +413,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=Path("output/sprint03/weight_stream.csv"),
         help="Output CSV capture path",
     )
+    parser.add_argument(
+        "--raw-log",
+        type=Path,
+        help="Optional path to append raw ESP32 Serial log lines (including [STATUS]).",
+    )
     return parser
 
 
@@ -380,7 +428,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     elif args.input is not None:
         samples = load_samples_from_file(args.input)
     else:
-        samples = capture_live_serial(port=args.port, baud=args.baud, duration_s=args.duration)
+        samples = capture_live_serial(
+            port=args.port,
+            baud=args.baud,
+            duration_s=args.duration,
+            raw_log_path=args.raw_log,
+        )
 
     if not samples:
         raise SystemExit("No valid weight samples were collected.")
