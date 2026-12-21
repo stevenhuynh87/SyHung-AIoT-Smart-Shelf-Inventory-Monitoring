@@ -10,12 +10,15 @@
 
 ## Phần 1: Chuẩn Bị & Lắp Ráp Cơ Khí (`S03-H1`)
 
-1. **Lắp đặt Loadcell lên khung kệ:**
-   - Gắn thanh Loadcell 5 kg theo nguyên tắc đòn bẩy công-xôn (*cantilever*): một đầu bắt vít cố định vào thanh khung dưới (có đệm cao su hoặc long đen chêm tạo khe hở 3–5 mm), đầu còn lại bắt lên tấm mica mặt kệ đặt hàng.
+1. **Lắp đặt Loadcell lên khung kệ (cấu hình 2 ô kệ: `slot_01`, `slot_02`):**
+   - Gắn từng thanh Loadcell 5 kg theo nguyên tắc đòn bẩy công-xôn (*cantilever*): một đầu bắt vít cố định vào thanh khung dưới (có đệm cao su hoặc long đen chêm tạo khe hở 5–8 mm), đầu còn lại bắt lên tấm mica $25 \times 30\,\text{cm}$ mặt kệ đặt hàng.
    - Kiểm tra **chiều mũi tên trên thân Loadcell** hướng xuống dưới theo chiều trọng lực.
-   - Đảm bảo xung quanh tấm mica của mỗi ngăn (`slot_01`, `slot_02`, `slot_03`) có **khe hở tự do tối thiểu 1.5–2.0 mm**, không cạ vào thành vách khi ấn nhẹ bằng tay.
-2. **Đấu nối mạch điện & Nạp Firmware:**
-   - Nối dây theo sơ đồ Proteus đã thiết kế: `DOUT -> GPIO 16`, `SCK -> GPIO 4`, `VCC -> 3.3V`, `GND -> GND`, `RATE -> GND` (10 SPS).
+   - Đảm bảo xung quanh tấm mica của cả **2 ngăn (`slot_01`, `slot_02`)** có **khe hở tự do tối thiểu 1.5–2.0 mm** (cách nhau $3\text{–}5\,\text{mm}$), không cạ vào nhau hay vào thành vách khi ấn nhẹ bằng tay.
+2. **Đấu nối mạch điện 2 kênh HX711 (tách riêng chân `SCK`) & Nạp Firmware:**
+   - Kết nối nguồn chung `VCC -> 3.3V`, `GND -> GND`, `RATE -> GND` (chọn tốc độ 10 SPS triệt tiêu nhiễu 50 Hz) cho cả **2 module HX711**, tách riêng hoàn toàn 2 cặp chân `DOUT` và `SCK` trên ESP32:
+     - **`HX711 #1 (slot_01)`**: `DOUT -> GPIO 16`, `SCK -> GPIO 4`
+     - **`HX711 #2 (slot_02)`**: `DOUT -> GPIO 17`, `SCK -> GPIO 5`
+   - *(Ghi chú phạm vi: Ở Sprint 03 chỉ cần kiểm định chuẩn đơn kênh trên `HX711 #1 (slot_01)` với firmware v0; sang Sprint 04 `S04-H2` mở rộng đọc đồng thời cả `HX711 #1` và `HX711 #2`.)*
    - Mở Arduino IDE / PlatformIO, nạp file [`firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino`](../firmware/esp32_hx711_mqtt/esp32_hx711_mqtt.ino) (cài sẵn thư viện `HX711`, `PubSubClient`; `Preferences.h` có sẵn trong ESP32 Core).
 3. **Hiệu chuẩn ban đầu & Lưu vào NVS Flash (`S03-C1`):**
    - Mở Serial Monitor tốc độ **115200 baud**.
