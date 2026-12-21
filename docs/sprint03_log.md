@@ -13,7 +13,7 @@
 | `S03-C2` | Bộ lọc số 2 tầng (Median 5 + Moving Avg 5) & Serial CSV/JSON + Proteus | [`firmware/SCHEMATIC_AIOT SMART SHELF.pdsprj`](../firmware/SCHEMATIC_AIOT%20SMART%20SHELF.pdsprj) | Hoàn thành |
 | `S03-C3` | Công cụ đọc Serial, vẽ `Raw vs Filtered` thật & đo bench 2 chiều (`up`/`down`) | [`scripts/plot_serial_weight.py`](../scripts/plot_serial_weight.py), [`scripts/run_sprint03_hardware_bench.py`](../scripts/run_sprint03_hardware_bench.py), [`output/sprint03/raw_vs_filtered_real.png`](../output/sprint03/raw_vs_filtered_real.png) | **Hoàn thành** |
 | `S03-R3` | Ghi chú 6 nguồn sai số Loadcell + HX711 & quy trình hiệu chuẩn 2 kênh | [`docs/weight_error_sources_note.md`](weight_error_sources_note.md), [`docs/sprint03_hardware_calibration_protocol.md`](sprint03_hardware_calibration_protocol.md) | Hoàn thành |
-| `S03-H1` | Gắn **1 load cell + 1 HX711** (`COM9`) lên khung kệ thử với tấm đế mica $25 \times 30\,\text{cm}$; thiết kế CAD 2 ô kệ | [`scripts/export_coreldraw_cad.py`](../scripts/export_coreldraw_cad.py), [`docs/hardware/smart_shelf_2slot_3d.html`](hardware/smart_shelf_2slot_3d.html) | Hoàn thành (1 load cell S03; load cell 2 lắp ở S04) |
+| `S03-H1` | Gắn **1 load cell + 1 HX711** (`COM9`) lên khung kệ thử với tấm đế mica $25 \times 30\,\text{cm}$; thiết kế CAD 2 ô kệ & ảnh chụp thực tế | [`sprint03_shelf_and_circuit_topview.jpg`](hardware/sprint03_shelf_and_circuit_topview.jpg), [`sprint03_esp32_hx711_closeup.jpg`](hardware/sprint03_esp32_hx711_closeup.jpg), [`smart_shelf_2slot_3d.html`](hardware/smart_shelf_2slot_3d.html) | Hoàn thành (1 load cell S03; load cell 2 lắp ở S04) |
 | `S03-H2` | Hiệu chuẩn mức $1384\,\text{g}$ (`c 1384`) & đo Linearity **11 điểm (`up` + `down`)** | [`data/calibration/linearity_real.csv`](../data/calibration/linearity_real.csv), [`output/sprint03/linearity_curve_real.png`](../output/sprint03/linearity_curve_real.png) | **PASS** (**$0.071\%\text{ FS}$**, $R^2 = 0.99999$) |
 | `S03-H3` | Đo Repeatability 30 lần đặt/nhấc lon bia Heineken ($346.0\,\text{g}$) | [`data/calibration/repeatability_real.csv`](../data/calibration/repeatability_real.csv), [`output/sprint03/serial_session_real.log`](../output/sprint03/serial_session_real.log) | **PASS** (**$\sigma = 0.22\,\text{g}$**, $CV = 0.06\%$) |
 
@@ -76,10 +76,15 @@ Thu trực tiếp từ `COM9` trong 25 giây bằng [`scripts/plot_serial_weight
   - Độ lệch chuẩn rung cao tần (`Jitter σ`): **`13.16 g`** (Raw) $\rightarrow$ **`7.85 g`** (Filtered), tương ứng **giảm `40.3%`** biên độ rung lắc; tỷ lệ thời gian trạng thái ổn định (`settled_ratio`): **`87.4%`**.
   - Ở vùng giữ tải tĩnh sau khi ổn định (`t = 14–20 s`), độ lệch chuẩn cửa sổ lọc `std_grams` đạt **`0.01–0.15 g`**, và gai nhiễu ấn tay $374.52\,\text{g}$ lúc $t \approx 10.4\,\text{s}$ được bộ lọc Median 5 + Moving Avg 5 làm phẳng xuống sát `~355 g`.
 
+### 2.5. Ảnh Chụp Thực Tế Phần Cứng Đã Lắp Ráp
+
+- **Ảnh tổng quan khay mica gắn trên khung kệ + mạch ESP32/HX711:** [`docs/hardware/sprint03_shelf_and_circuit_topview.jpg`](hardware/sprint03_shelf_and_circuit_topview.jpg)
+- **Ảnh cận cảnh bo mạch ESP32 Terminal Adapter, 2 module HX711 và 2 Loadcell 5 kg:** [`docs/hardware/sprint03_esp32_hx711_closeup.jpg`](hardware/sprint03_esp32_hx711_closeup.jpg)
+
 ---
 
 ## 3. Lưu Ý Kỹ Thuật & Bước Tiếp Theo Sang Sprint 04
 
 1. **Hiệu quả của hiệu chuẩn tải nặng (`1384 g`) vs. tải nhẹ (`346 g`):** Khi hiệu chuẩn ở `1384 g` (`calibrationFactor = -415.1055`), sai số tuyến tính lớn nhất giảm mạnh từ `18.00 g (0.360% FS)` xuống chỉ còn **`3.54 g (0.071% FS)`**, đồng thời `Bias` lặp lại giảm từ `+2.15 g` xuống còn **`+0.02 g`**.
 2. **Chống kẹt cơ khí & cô lập lực lên đầu tự do Loadcell:** Bắt cố định chắc 2 đầu thanh Loadcell và dùng long đen/trụ nâng tấm mica phía trên hở $5\text{–}8\,\text{mm}$ so với mặt bàn/khung sắt; luôn chạy `--reset-nvs` + `--tare` lúc khay trống trước `--cal`.
-3. **Bước tiếp theo sang Sprint 04 (`S04-H1`, `S04-H2`, hạn 27/12):** Đính kèm thêm ảnh chụp thực tế mạch & kệ đã lắp vào `docs/hardware/`, chạy thử nghiệm độ trôi 24 giờ có ghi nhiệt độ (`S04-H1`), lắp load cell & HX711 thứ 2 (`DOUT=GPIO 17, SCK=GPIO 5`) cho ô `slot_02` (`S04-H2`) và bật Wi-Fi/MQTT truyền telemetry lên Dashboard.
+3. **Bước tiếp theo sang Sprint 04 (`S04-H1`, `S04-H2`, hạn 27/12):** Chạy thử nghiệm độ trôi 24 giờ có ghi nhiệt độ (`S04-H1`), lắp load cell & HX711 thứ 2 (`DOUT=GPIO 17, SCK=GPIO 5`) cho ô `slot_02` (`S04-H2`) và bật Wi-Fi/MQTT truyền telemetry lên Dashboard.
